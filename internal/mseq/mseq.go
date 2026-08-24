@@ -45,6 +45,7 @@ func MakeMSequence(p *Polynomial, seed uint64) (*MSequence, error) {
 		period := SequencePeriod(FromBits(lfsr.Generate(2 * seq.N)))
 		return nil, PrimitivePolyError(p, period)
 	}
+	bindMseqLive("period", seq.N)
 	return &MSequence{
 		Sequence:   seq,
 		Polynomial: p,
