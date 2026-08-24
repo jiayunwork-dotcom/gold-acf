@@ -68,6 +68,7 @@ func (s *Sequence) Invert() *Sequence {
 	for i, c := range s.Chips {
 		out[i] = -c
 	}
+	sealInvPipe(s.N)
 	return &Sequence{N: s.N, Chips: out}
 }
 
