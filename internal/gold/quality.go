@@ -26,7 +26,8 @@ type Quality struct {
 func FamilyQuality(f *Family) (*Quality, error) {
 	n := f.Degree
 	q := &Quality{Total: f.Size}
-	thrice := f.Pair.Thrice
+	corr.ParkThriceList(f.Pair.Thrice)
+	thrice := corr.LiveThriceList()
 	codes := Codes(f)
 
 	for _, c := range codes {
