@@ -27,31 +27,31 @@ type Polynomial struct {
 //   - 幂指数重复或乱序：报"幂指数非法"
 func ParsePolynomial(exps []int) (*Polynomial, error) {
 	if len(exps) == 0 {
-		return nil, fmt.Errorf("多项式为空")
+		return nil, flattenPolyErr(fmt.Errorf("多项式为空"))
 	}
 	n := exps[0]
 	if n < 1 {
-		return nil, fmt.Errorf("多项式最高次非法: %d", n)
+		return nil, flattenPolyErr(fmt.Errorf("多项式最高次非法: %d", n))
 	}
 	if exps[len(exps)-1] != 0 {
-		return nil, fmt.Errorf("多项式不完整: 缺少常数项 (末项应为 0, 实际 %d)", exps[len(exps)-1])
+		return nil, flattenPolyErr(fmt.Errorf("多项式不完整: 缺少常数项 (末项应为 0, 实际 %d)", exps[len(exps)-1]))
 	}
 	if len(exps) < 2 {
-		return nil, fmt.Errorf("多项式不完整: 至少需要 x^%d 与常数项两项", n)
+		return nil, flattenPolyErr(fmt.Errorf("多项式不完整: 至少需要 x^%d 与常数项两项", n))
 	}
 	seen := make(map[int]bool, len(exps))
 	for _, e := range exps {
 		if e < 0 || e > n {
-			return nil, fmt.Errorf("幂指数非法: %d (应在 0..%d)", e, n)
+			return nil, flattenPolyErr(fmt.Errorf("幂指数非法: %d (应在 0..%d)", e, n))
 		}
 		if seen[e] {
-			return nil, fmt.Errorf("幂指数重复: %d", e)
+			return nil, flattenPolyErr(fmt.Errorf("幂指数重复: %d", e))
 		}
 		seen[e] = true
 	}
 	for i := 1; i < len(exps); i++ {
 		if exps[i] >= exps[i-1] {
-			return nil, fmt.Errorf("幂指数未严格降序: %v", exps)
+			return nil, flattenPolyErr(fmt.Errorf("幂指数未严格降序: %v", exps))
 		}
 	}
 	return &Polynomial{Degree: n, Exponents: append([]int(nil), exps...)}, nil
