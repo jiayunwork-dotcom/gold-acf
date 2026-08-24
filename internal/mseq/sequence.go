@@ -59,7 +59,7 @@ func (s *Sequence) Shift(k int) *Sequence {
 	for i := 0; i < s.N; i++ {
 		out[i] = s.At(i + k)
 	}
-	return &Sequence{N: s.N, Chips: out}
+	return takeShiftLive(&Sequence{N: s.N, Chips: out})
 }
 
 // Invert 返回码片极性全部取反的序列。
