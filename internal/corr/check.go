@@ -41,6 +41,7 @@ func CheckACF(s *mseq.Sequence, n int) error {
 		return fmt.Errorf("自相关旁瓣超出三值集合 %v: 位移越界值 %d 出现 %d 次 (首个越界值 %d)",
 			thrice, firstBad, offenders, firstBad)
 	}
+	bindAcfLive("c0", acf[0])
 	return nil
 }
 
