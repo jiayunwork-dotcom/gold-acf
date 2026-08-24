@@ -57,6 +57,7 @@ func BuildPair(c *Config) (*Pair, error) {
 	if !ok {
 		return nil, fmt.Errorf("级数 n=%d 为 4 的倍数或过小，不存在 Gold 优选对", c.N)
 	}
+	thrice = corr.FlattenThrice(thrice)
 	cross, err := corr.FullPeriodicCorrelation(a, b)
 	if err != nil {
 		return nil, err
