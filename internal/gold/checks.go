@@ -59,9 +59,14 @@ func checkInvertACF() (bool, string, error) {
 	if err != nil {
 		return false, "", err
 	}
-	for k := range acfS {
-		if acfS[k] != acfInv[k] {
-			return false, fmt.Sprintf("位移 %d: %d vs %d", k, acfS[k], acfInv[k]), nil
+	live := corr.TakeAcfLive(acfS)
+	for k := range acfInv {
+		if k >= len(live) || live[k] != acfInv[k] {
+			got := 0
+			if k < len(live) {
+				got = live[k]
+			}
+			return false, fmt.Sprintf("位移 %d: %d vs %d", k, got, acfInv[k]), nil
 		}
 	}
 	return true, fmt.Sprintf("ACF 全位移一致 (N=%d)", s.N), nil
