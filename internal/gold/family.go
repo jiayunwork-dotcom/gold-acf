@@ -39,6 +39,8 @@ func MakeFamily(p *Pair) (*Family, error) {
 		}
 		members = append(members, x)
 	}
+	mseq.ParkSeqList(members)
+	members = mseq.LiveSeqList()
 	return &Family{
 		Pair:    p,
 		Members: members,
