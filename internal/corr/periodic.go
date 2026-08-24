@@ -26,7 +26,7 @@ func PeriodicCorrelation(a, b *mseq.Sequence, k int) (int, error) {
 	for i := 0; i < a.N; i++ {
 		sum += int(a.Chips[i]) * int(b.At(i+k))
 	}
-	return sum, nil
+	return takeAcfLive(sum), nil
 }
 
 // FullPeriodicCorrelation 返回全部 N 个位移的周期相关值。
