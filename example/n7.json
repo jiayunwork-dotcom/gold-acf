@@ -1,0 +1,14 @@
+{
+  "name": "Gold n=7 preferred pair",
+  "n": 7,
+  "poly_a": [7, 3, 0],
+  "poly_b": [7, 3, 2, 1, 0],
+  "shift_a": 0,
+  "shift_b": 0,
+  "seed_a": 1,
+  "seed_b": 1,
+  "notes": [
+    "N=127; Gold 三值集合 {-17, -1, 15}",
+    "多项式对 x^7+x^3+1 与 x^7+x^3+x^2+x+1 为经典优选对"
+  ]
+}
