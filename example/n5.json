@@ -1,0 +1,14 @@
+{
+  "name": "Gold n=5 preferred pair",
+  "n": 5,
+  "poly_a": [5, 2, 0],
+  "poly_b": [5, 4, 3, 2, 0],
+  "shift_a": 0,
+  "shift_b": 0,
+  "seed_a": 1,
+  "seed_b": 1,
+  "notes": [
+    "N=31; Gold 三值集合 {-9, -1, 7}",
+    "小级数算例，用于快速验证 CLI"
+  ]
+}
